@@ -140,11 +140,11 @@ public class GestioneDDT extends HttpServlet {
 			}else {
 				if(cl_destinatario!=null) 
 				{
-					sede_destinatario =componiIndirizzoDaClientoDTO(cl_destinatario);
+					sede_destinatario =cl_destinatario.getIndirizzoCompleto();
 				}else 
 				{
 					 cl_destinatario = GestioneAnagraficaRemotaBO.getClienteById(String.valueOf(ddt.getId_destinatario()));
-					 sede_destinatario =componiIndirizzoDaClientoDTO(cl_destinatario);
+					 sede_destinatario =cl_destinatario.getIndirizzoCompleto();
 				}
 				
 			}
@@ -166,11 +166,11 @@ public class GestioneDDT extends HttpServlet {
 			}else {
 				if(cl_destinazione!=null) 
 				{
-					sede_destinazione=componiIndirizzoDaClientoDTO(cl_destinazione);
+					sede_destinazione=cl_destinazione.getIndirizzoCompleto();
 				}else 
 				{
 					cl_destinazione = GestioneAnagraficaRemotaBO.getClienteById(String.valueOf(ddt.getId_destinazione()));
-					sede_destinazione=componiIndirizzoDaClientoDTO(cl_destinazione);
+					sede_destinazione=cl_destinazione.getIndirizzoCompleto();
 				}				
 			}
 	
@@ -653,23 +653,6 @@ public class GestioneDDT extends HttpServlet {
 			}
 		}
 		
-	}
-
-	private String componiIndirizzoDaClientoDTO(ClienteDTO cliente) {
-		String indirizzo="";
-		
-		if(cliente==null) 
-		{
-			return "errore - indirizzo cliente";
-		}
-		
-		if(cliente.getIndirizzo()!=null) 
-		{
-			indirizzo=cliente.getIndirizzo();
-		}
-	
-		
-		return indirizzo;
 	}
 
 }

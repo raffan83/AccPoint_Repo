@@ -228,5 +228,29 @@ public class ClienteDTO implements Serializable{
 	}
 	
 
-	  
+	public  String getIndirizzoCompleto() {
+		
+		String indirizzoCompleto="";
+		
+		if(indirizzo!=null) 
+		{
+			indirizzoCompleto =indirizzo;
+		}
+		if(cap!=null) 
+		{
+			indirizzoCompleto=indirizzoCompleto+" - "+cap;
+		}
+		if(citta!=null) 
+		{
+			indirizzoCompleto=indirizzoCompleto+" - "+citta;
+		}
+		if(provincia!=null) 
+		{
+			indirizzoCompleto=indirizzoCompleto+"("+provincia+")";
+		}
+		
+		return indirizzoCompleto;
+	}
+	
+
 }

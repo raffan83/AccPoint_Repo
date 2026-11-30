@@ -48,8 +48,7 @@
 <div class="row">
 <div class="col-xs-12">
 
-<a class="btn btn-primary pull-left"
-   href="gestioneFormazione.do?action=gestione_pianificazione&tipo=docente">
+<a class="btn btn-primary pull-left" onClick = "calendarioDocenti()" >
    <i class="fa fa-calendar"></i> Calendario Docenti
 </a>
 <a class="btn btn-primary pull-right" onClick="modalNuovoDocente()"><i class="fa fa-plus"></i> Nuovo Docente</a> 
@@ -707,6 +706,14 @@ $('#modificaDocenteForm').on('submit', function(e){
 	 
 	 
  });
+ 
+	
+	function calendarioDocenti(){
+		  pleaseWaitDiv = $('#pleaseWaitDialog');
+		  pleaseWaitDiv.modal();
+		  callAction('gestioneFormazione.do?action=gestione_pianificazione&tipo=docente');
+	}
+	
  
 
  

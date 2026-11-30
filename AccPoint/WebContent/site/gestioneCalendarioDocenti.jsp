@@ -250,6 +250,14 @@
         <script src="<c:out value="${urlPluginZoom}" />"></script>
         <script>
             $(document).ready(function () {
+                if (typeof window.caricaDatiPianificazioniDocenti === 'function') {
+                    var pleaseWaitDiv = $('#pleaseWaitDialog');
+                    pleaseWaitDiv.css('z-index', 9999);
+                    pleaseWaitDiv.modal();
+
+                    window.caricaDatiPianificazioniDocenti(pleaseWaitDiv);
+                }
+
                 $.page_zoom({
                     selectors: {
                         zoom_in: '.zoom_in',

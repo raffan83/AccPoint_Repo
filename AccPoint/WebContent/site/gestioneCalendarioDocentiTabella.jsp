@@ -57,7 +57,13 @@
         </table>
     </div>
 
+<script src="<c:url value='/plugins/jQuery/jquery-2.2.3.min.js' />"></script>
+<script src="<c:url value='/bootstrap/js/bootstrap.min.js' />"></script>
+
     <script>
+    
+
+
         (function () {
             'use strict';
 
@@ -79,7 +85,9 @@
                 });
             }
 
-            function caricaDatiPianificazioni() {
+            window.caricaDatiPianificazioniDocenti = function (pleaseWaitDiv) {
+                pleaseWaitDiv.modal('show');
+
                 var anni = new Set();
                 celle.forEach(function (cella, data) {
                     anni.add(data.slice(0, 4));
@@ -88,6 +96,8 @@
                 var richieste = Array.from(anni, function (anno) {
                     var url = new URL(calendario.dataset.url, window.location.href);
                     url.searchParams.set('anno', anno);
+                    
+                 
 
                     return fetch(url, { credentials: 'same-origin' }).then(function (risposta) {
                         if (!risposta.ok) throw new Error('HTTP ' + risposta.status);
@@ -163,10 +173,16 @@
                     });
 
                     stato.textContent = numeroRiquadri ? '' : 'Nessun docente pianificato nel periodo.';
+
+                    setTimeout(function () {
+                        pleaseWaitDiv.modal('hide');
+                        $('.modal-backdrop').hide();
+                    }, 500);
                 }).catch(function (errore) {
                     console.error(errore);
                     stato.textContent = 'Impossibile caricare le pianificazioni dei docenti.';
                     stato.classList.add('text-danger');
+                    pleaseWaitDiv.modal('hide');
                 }).finally(function () {
                     calendario.setAttribute('aria-busy', 'false');
 
@@ -177,9 +193,7 @@
                             - primaColonna.getBoundingClientRect().right;
                     }
                 });
-            }
-
-            caricaDatiPianificazioni();
+            };
         }());
     </script>
 <% } %>

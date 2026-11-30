@@ -13,7 +13,6 @@
 <jsp:attribute name="body_area">
 
 <div class="wrapper">
-	
 
   <t:main-sidebar />
  <t:main-header />
@@ -49,8 +48,10 @@
 <div class="row">
 <div class="col-xs-12">
 
-
-<!--  <a class="btn btn-primary pull-right" onClick="modalNuovoIntervento()"><i class="fa fa-plus"></i> Nuovo Intervento</a> --> 
+<a class="btn btn-primary pull-left"
+   href="gestioneFormazione.do?action=gestione_pianificazione&tipo=docente">
+   <i class="fa fa-calendar"></i> Calendario Docenti
+</a>
 <a class="btn btn-primary pull-right" onClick="modalNuovoDocente()"><i class="fa fa-plus"></i> Nuovo Docente</a> 
 
 

@@ -53,12 +53,26 @@
             <t:main-sidebar />
 
             <div id="corpoframe" class="content-wrapper">
-                <section class="content-header">
-                    <a class="btn btn-default pull-right" href="<c:out value="${urlHome}" />">
-                        <i class="fa fa-home" aria-hidden="true"></i> Home
-                    </a>
-                    <h1>Calendario docenti</h1>
-                </section>
+            <section class="content-header">
+
+    <div class="pull-right">
+
+        <a class="btn btn-primary"
+           href="gestioneFormazione.do?action=lista_docenti">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            Torna a Lista Docenti
+        </a>
+
+        <a class="btn btn-default"
+           href="<c:out value="${urlHome}" />">
+            <i class="fa fa-home" aria-hidden="true"></i> Home
+        </a>
+
+    </div>
+
+    <h1>Calendario docenti</h1>
+
+</section>
 
                 <section class="content">
                     <div class="box box-primary">
@@ -81,18 +95,22 @@
                                     <button type="submit" class="btn btn-default">Vai</button>
                                 </form>
                                 <a class="btn btn-primary" href="<c:out value="${urlOggi}" />">Vai a oggi</a>
-                                <div class="btn-group" role="group" aria-label="Zoom della pagina">
-                                    <button type="button" class="btn btn-default zoom_in" aria-label="Aumenta zoom">
-                                        <i class="fa fa-search-plus" aria-hidden="true"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-default zoom_out" aria-label="Diminuisci zoom">
-                                        <i class="fa fa-search-minus" aria-hidden="true"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-default zoom_reset">Ripristina zoom</button>
-                                </div>
+                             <div class="btn-group" role="group" aria-label="Zoom della pagina">
+    <button type="button" class="btn btn-default zoom_in" aria-label="Aumenta zoom">
+        <i class="fa fa-search-plus" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn btn-default zoom_out" aria-label="Diminuisci zoom">
+        <i class="fa fa-search-minus" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn btn-default zoom_reset">
+        Ripristina zoom
+    </button>
+</div>
 
-                                <c:if test="${not empty periodoDocenti}">
+<c:if test="${not empty periodoDocenti}">
                                     <nav class="calendario-docenti-periodo" aria-label="Periodo del calendario">
+
+                                    
                                         <c:url var="urlPrecedente" value="/gestioneFormazione.do">
                                             <c:param name="action" value="gestione_pianificazione" />
                                             <c:param name="tipo" value="docente" />

@@ -62,7 +62,7 @@
 <c:if test="${ddt.tipo_ddt.id != 1 and empty ddt.mag_spedizione}">
 	   <button class="btn btn-primary pull-right" style="margin-left: 6px;"
         onclick="modalSpedizione('${pacco.id}', '${ddt.id}')">
-    Invio Spedizione <i class="fa fa-tag" aria-hidden="true"></i>
+    Invio Spedizione <i class="fa fa-tag" aria-hidden="true" disabled></i>
 </button>
 	   </c:if>
 	   </c:if>

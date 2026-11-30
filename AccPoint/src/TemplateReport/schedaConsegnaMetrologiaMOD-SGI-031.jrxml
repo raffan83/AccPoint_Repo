@@ -514,7 +514,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Bottom">
 					<font fontName="Trebuchet MS" size="6"/>
 				</textElement>
-				<text><![CDATA[Rev. 0 del 13/02/2023]]></text>
+				<text><![CDATA[Rev. A del 26/11/2026]]></text>
 			</staticText>
 		</band>
 		<band height="31">

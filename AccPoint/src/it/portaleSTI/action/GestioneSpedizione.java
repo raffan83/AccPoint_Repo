@@ -160,27 +160,9 @@ public class GestioneSpedizione extends HttpServlet {
 				spedizione.addProperty("data_spedizione",
 					        new java.text.SimpleDateFormat("yyyy-MM-dd").format(new Date()));				 
 				spedizione.addProperty("nazione", "IT");
-				 
-						
-				 
-				if (cliente != null) {
-					if(destinazione==null) {
-						destinazione = cliente.getNome();
-					} if(indirizzo==null) {
-						indirizzo =cliente.getIndirizzo();
-					}
-					if(cap.equals("")) {
-					cap = cliente.getCap();
-					}
-					if(cittaProv.equals("")) {
-					citta = cliente.getCitta();
-					provincia = cliente.getProvincia();
-					}
-					
-					spedizione.addProperty("telefono", cliente.getTelefono());
-				   
-				} 
-				
+
+					spedizione.addProperty("telefono","");
+
 					spedizione.addProperty("destinatario", destinazione);
 					spedizione.addProperty("indirizzo",indirizzo);
 					spedizione.addProperty("cap",cap);

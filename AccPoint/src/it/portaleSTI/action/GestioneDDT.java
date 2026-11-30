@@ -144,7 +144,9 @@ public class GestioneDDT extends HttpServlet {
 				}else 
 				{
 					 cl_destinatario = GestioneAnagraficaRemotaBO.getClienteById(String.valueOf(ddt.getId_destinatario()));
+					 if(cl_destinatario!=null) {
 					 sede_destinatario =cl_destinatario.getIndirizzoCompleto();
+					 }
 				}
 				
 			}
@@ -170,7 +172,9 @@ public class GestioneDDT extends HttpServlet {
 				}else 
 				{
 					cl_destinazione = GestioneAnagraficaRemotaBO.getClienteById(String.valueOf(ddt.getId_destinazione()));
+					if(cl_destinazione!=null) {
 					sede_destinazione=cl_destinazione.getIndirizzoCompleto();
+					}
 				}				
 			}
 	

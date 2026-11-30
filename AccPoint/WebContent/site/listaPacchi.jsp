@@ -280,7 +280,7 @@ ${pacco.ddt.numero_ddt}
         <c:choose>
             <c:when test="${empty pacco.ddt.mag_spedizione}">
                 <span class="label" style="background-color: #fff; color: #555; border: 1px solid #aaa;">
-                    Spedizione non inviata
+                    Spedizione non Presente
                 </span>
             </c:when>
             <c:when test="${statoSpedizione.id == 4}">

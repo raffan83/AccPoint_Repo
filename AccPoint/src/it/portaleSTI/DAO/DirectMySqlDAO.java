@@ -4895,15 +4895,23 @@ public static ArrayList<String> getListaCertificatiString(int month,Connection c
 		 ResultSet rs = null;
 		 
 		 try {
-
+			/*
 	    String query =
 	        "SELECT m.nCertificato " +
 	        "FROM misura m " +
 	        "WHERE YEAR(m.dataMisura) = YEAR(DATE_ADD(CURDATE(), INTERVAL ? MONTH)) " +
 	        "AND MONTH(m.dataMisura) = MONTH(DATE_ADD(CURDATE(), INTERVAL ? MONTH))";
+*/
+	    String query2 =
+		        "SELECT m.nCertificato " +
+		        "FROM misura m " +
+		        "INNER JOIN Certificato c ON c.id_misura = m.id " +
+		        "WHERE YEAR(c.data_creazione) = YEAR(DATE_ADD(CURDATE(), INTERVAL ? MONTH)) " +
+		        "AND MONTH(c.data_creazione) = MONTH(DATE_ADD(CURDATE(), INTERVAL ? MONTH)) "+
+		        "AND m.obsoleto = 'N' "+
+		        "AND c.id_stato_certificato = 2";
 
-
-	       pst = con.prepareStatement(query);
+	       pst = con.prepareStatement(query2);
 
 	        pst.setInt(1, month);
 	        pst.setInt(2, month);
@@ -4932,6 +4940,8 @@ public static ArrayList<String> getListaCertificatiString(int month,Connection c
 
 	    return (ArrayList<String>) lista_certificati;
 }
+
+
 
 
 public static int getListaCertificatiLATSE(String rap, int month,Connection con) throws Exception {

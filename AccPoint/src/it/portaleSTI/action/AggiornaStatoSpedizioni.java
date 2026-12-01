@@ -115,8 +115,8 @@ public class AggiornaStatoSpedizioni implements Job {
 		        } catch (RuntimeException erroreRollback) {
 		            e.addSuppressed(erroreRollback);
 		        }
-
-		        throw new JobExecutionException("Errore durante l'aggiornamento delle spedizioni", e);
+		    	logger.error(e);
+				e.printStackTrace();
 		    } finally {
 		        if (session != null && session.isOpen()) {
 		            session.close();

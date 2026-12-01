@@ -1541,10 +1541,10 @@ public class SendEmailBO {
 		try {
 
 			HtmlEmail email = getHtmlEmailVianovaCresco();
+			email.setCharset("UTF-8");
+		//	String email_prova = "edoardo.boccitto@ncsnetwork.it" ;
 
-			//String email_prova = "edoardo.boccitto@ncsnetwork.it" ;
-
-			//email.addTo(email_prova);
+		//	email.addTo(email_prova);
 			email.addTo(utente.getEmail());	
 
 			email.setFrom("segreteria@crescosrl.net", "CRESCO - Formazione e consulenza Srl");
@@ -1581,7 +1581,7 @@ public class SendEmailBO {
 		HtmlEmail email = getHtmlEmailVianovaCresco();
 
 		email.addTo("lisa.lombardozzi@crescosrl.net");
-		email.addTo("raffaele.fantini@ncsnetwork.it");
+	   email.addTo("raffaele.fantini@ncsnetwork.it");
 		email.addTo("edoardo.boccitto@ncsnetwork.it");
 
 

@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -449,6 +450,8 @@ public class GestioneInterventoBO {
 		   	if(sicurezza.getStrumento().getCreato().equals("S") && sicurezza.getStrumento().getImportato().equals("N"))
 		   		
 		    	{
+		   		
+		   			sicurezza.getStrumento().setDataUltimaVerifica(convertiData(sicurezza.getDATA()));
 		    		nuovoStrumento=GestioneStrumentoBO.createStrumeto(sicurezza.getStrumento(),intervento,session);
 
 		    		int nuoviStrumenti =intervento.getnStrumentiNuovi()+1;
@@ -1319,5 +1322,22 @@ public class GestioneInterventoBO {
 		session.save(attivita);
 	}
 
+	public static java.sql.Date convertiData(String data) {
 
+	    if (data == null || !data.matches("\\d{2}\\.\\d{2}\\.\\d{2}")) {
+	        return null;
+	    }
+
+	    // Converte 01.01.26 in 01.01.2026
+	    data = data.substring(0, 6) + "20" + data.substring(6);
+
+	    SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy");
+	    sdf.setLenient(false);
+
+	    try {
+	        return new java.sql.Date(sdf.parse(data).getTime());
+	    } catch (ParseException e) {
+	        return null;
+	    }
+	}
 }

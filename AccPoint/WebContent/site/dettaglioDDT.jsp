@@ -61,8 +61,8 @@
 	      <c:if test="${userObj.checkRuolo('AM') || userObj.checkRuolo('SR')}">
 <c:if test="${ddt.tipo_ddt.id != 1 and empty ddt.mag_spedizione}">
 	   <button class="btn btn-primary pull-right" style="margin-left: 6px;"
-        onclick="modalSpedizione('${pacco.id}', '${ddt.id}')">
-    Invio Spedizione <i class="fa fa-tag" aria-hidden="true" disabled></i>
+        onclick="modalSpedizione('${pacco.id}', '${ddt.id}')" disabled>
+    Invio Spedizione <i class="fa fa-tag" aria-hidden="true" ></i>
 </button>
 	   </c:if>
 	   </c:if>
@@ -1618,6 +1618,11 @@ $("#destinazione").change(function() {
 			    dataObj.destinazione = destinazione;
 			    dataObj.indirizzo = indirizzo;
 
+			    console.log("id pacco " + id_pacco);
+			    console.log("id_ddt "  + id_ddt);
+			    console.log("destinazione "  + destinazione);
+			    console.log("indirizzo "  + indirizzo);
+			    
 			    $.ajax({
 			        type: "POST",
 			        url: "gestioneSpedizione.do?action=recupero_dati_spedizione",
@@ -1676,7 +1681,7 @@ $("#destinazione").change(function() {
                         } else {
                             pleaseWaitDiv.modal('hide');
 			                $('#myModalErrorContent').text(
-			                    (data && data.messaggio) || "Errore nel recupero dei dati della spedizione."
+			                    (data && data.messaggio) || "Errore nel recupero dei dati della spedizione. (success = false)"
 			                );
 
 			                $('#myModalError').removeClass();
@@ -1688,12 +1693,20 @@ $("#destinazione").change(function() {
 			        },
 
 			        error: function (jqXHR, textStatus, errorThrown) {
+
+			            console.log("HTTP STATUS:", jqXHR.status);
+			            console.log("TEXT STATUS:", textStatus);
+			            console.log("ERROR THROWN:", errorThrown);
+			            console.log("RESPONSE TEXT:", jqXHR.responseText);
+			            console.log("RESPONSE JSON:", jqXHR.responseJSON);
+
 			            pleaseWaitDiv.modal('hide');
 
 			            var data = jqXHR.responseJSON;
 
 			            $('#myModalErrorContent').text(
-			                (data && data.messaggio) || "Errore nel recupero dei dati della spedizione."
+			                (data && data.messaggio) ||
+			                "Errore nel recupero dei dati della spedizione."
 			            );
 
 			            $('#myModalError').removeClass();

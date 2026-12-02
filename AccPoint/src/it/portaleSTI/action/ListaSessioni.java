@@ -21,6 +21,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.log4j.Logger;
 import org.hibernate.Session;
 
 import com.google.gson.Gson;
@@ -46,7 +47,8 @@ import it.portaleSTI.bo.GestioneSessioneBO;
 @WebServlet(name = "listaSessioni", urlPatterns = { "/listaSessioni.do" })
 public class ListaSessioni extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
+	static final Logger logger = Logger.getLogger(ListaSessioni.class);
+
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -77,12 +79,15 @@ public class ListaSessioni extends HttpServlet {
 		Session session=SessionFacotryDAO.get().openSession();
 		session.beginTransaction();
 		
+		
+		CompanyDTO cmp=(CompanyDTO)request.getSession().getAttribute("usrCompany");
+		UtenteDTO utente = (UtenteDTO) request.getSession().getAttribute("userObj");
+		
+		String action=request.getParameter("action");
+		
 		try {
-			
-			CompanyDTO cmp=(CompanyDTO)request.getSession().getAttribute("usrCompany");
-			UtenteDTO utente = (UtenteDTO) request.getSession().getAttribute("userObj");
-			
-			String action=request.getParameter("action");
+		
+	logger.error(Utility.getMemorySpace()+" Action: "+action +" - Utente: "+utente.getNominativo());
 			
 			if(action == null || action.equals("")) {
 			

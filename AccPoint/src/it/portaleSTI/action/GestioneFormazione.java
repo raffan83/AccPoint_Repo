@@ -3114,6 +3114,9 @@ if(Utility.validateSession(request,response,getServletContext()))return;
 				else if(action.equals("gestione_pianificazione")) 
 				{
 					
+					String tipo = request.getParameter("tipo");
+					logger.error(Utility.getMemorySpace()+" Tipo: "+tipo);
+					
 					
 //					ArrayList<ForPiaPianificazioneDTO> pia = GestioneFormazioneBO.getListaPianificazioni(2023+"",null, session);
 //					for (ForPiaPianificazioneDTO forPiaPianificazioneDTO : pia) {
@@ -3304,9 +3307,8 @@ if(Utility.validateSession(request,response,getServletContext()))return;
 					
 					session.getTransaction().commit();
 					session.close();
+				
 					
-					String tipo = request.getParameter("tipo");
-
 					RequestDispatcher dispatcher;
 
 					if ("pianificazione".equals(tipo)) {

@@ -223,9 +223,9 @@ private String voceAction(String url, String icona, String testo) {
 	add(t, gDevice, "tabDeviceProcedure", voce("gestioneDevice.do?action=lista_procedure", "fa-book", "Lista Procedure"));
 	add(t, gDevice, "tabDeviceLta", voce("gestioneDevice.do?action=scadenzario", "fa-calendar", "LTA"));
 	add(t, gDevice, "tabDeviceRicercaSoftware", voce("gestioneDevice.do?action=ricerca_software", "fa-search", "Ricerca Software"));
-
-	// ---------- SCADENZARIO IT ----------
 	add(t, gScadIT, "tabScadenzarioIt", voce("gestioneScadenzarioIT.do?action=lista", "fa-calendar", "Scadenzario IT"));
+
+
 
 	// ---------- PARCO AUTO ----------
 	add(t, gParcoAuto && (isAM || user.checkPermesso("GESTIONE_PARCO_AUTO_ADMIN")), "tabPaGestioneAuto", voce("gestioneParcoAuto.do?action=lista_veicoli", "fa-car", "Gestione Auto"));
@@ -299,8 +299,6 @@ private String voceAction(String url, String icona, String testo) {
 	add(t, gControlli, "titoloBloccoControlli", "CONTROLLI OPERATIVI");
 	add(t, gDevice, "titoloGruppoDevice", "Gestione Device");
 	add(t, gDevice, "titoloBloccoDevice", "DEVICE");
-	add(t, gScadIT, "titoloGruppoScadenzarioIt", "Scadenzario IT");
-	add(t, gScadIT, "titoloBloccoScadenzarioIt", "DEVICE");
 	add(t, gParcoAuto, "titoloGruppoParcoAuto", "Gestione Parco Auto");
 	add(t, gParcoAuto, "titoloBloccoParcoAuto", "PARCO AUTO");
 	add(t, gAmEng, "titoloGruppoAmEngineering", "Area AM Engineering");
@@ -328,7 +326,6 @@ private String voceAction(String url, String icona, String testo) {
 	add(t, gDpi, "menuDpi", gruppo("fa-link", t.get("titoloGruppoDpi")));
 	add(t, gControlli, "menuControlli", gruppo("fa-link", t.get("titoloGruppoControlli")));
 	add(t, gDevice, "menuDevice", gruppo("fa-link", t.get("titoloGruppoDevice")));
-	add(t, gScadIT, "menuScadenzarioIt", gruppo("fa-link", t.get("titoloGruppoScadenzarioIt")));
 	add(t, gParcoAuto, "menuParcoAuto", gruppo("fa-link", t.get("titoloGruppoParcoAuto")));
 	add(t, gAmEng, "menuAmEngineering", gruppo("fa-link", t.get("titoloGruppoAmEngineering")));
 	add(t, gAmEng, "menuAmScadenzario", gruppo("fa-link", t.get("titoloGruppoAmScadenzario")));
@@ -427,9 +424,8 @@ private String voceAction(String url, String icona, String testo) {
 		t.get("tabDeviceSoftware"),
 		t.get("tabDeviceProcedure"),
 		t.get("tabDeviceLta"),
-		t.get("tabDeviceRicercaSoftware"));
-	addBlocco(t, gruppi, gScadIT, "ScadenzarioIt",
-		t.get("tabScadenzarioIt"));
+		t.get("tabDeviceRicercaSoftware"),
+	   t.get("tabScadenzarioIt"));
 	addBlocco(t, gruppi, gParcoAuto, "ParcoAuto",
 		t.get("tabPaGestioneAuto"),
 		t.get("tabPaGestionePrenotazioni"),

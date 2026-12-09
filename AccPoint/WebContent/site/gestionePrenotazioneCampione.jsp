@@ -350,7 +350,6 @@
 
 
 
-<script src="plugins/zoom-in-out-entire-page/jquery.page_zoom.min.js"></script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/js/bootstrap-timepicker.js"></script> 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -880,6 +879,27 @@ function eliminaPrenotazione(){
 
 }
 
+var tableZoom = {
+	    key: 'campioniTableZoom',
+	    min: 0.5,
+	    max: 1.5,
+	    step: 0.1,
+	    level: parseFloat(sessionStorage.getItem('campioniTableZoom')) || 1,
+
+	    set: function(value) {
+	        this.level = Math.round(Math.min(this.max, Math.max(this.min, value)) * 10) / 10;
+	        sessionStorage.setItem(this.key, this.level);
+	        this.apply();
+	    },
+	    apply: function() {
+	        $('#tabellaWrapperInit').css('zoom', this.level);
+	    },
+	    // da chiamare PRIMA di misurare/disegnare i riquadri
+	    suspend: function() {
+	        $('#tabellaWrapperInit').css('zoom', 1);
+	    }
+	};
+
 var zoom_level;
 $(document).ready(function($) { 
 
@@ -895,54 +915,19 @@ $(document).ready(function($) {
 	$('#pleaseWaitDialog').css("z-index","9999");
 	  pleaseWaitDiv.modal();
 	
-	 $.page_zoom();
-
-	
-	$.page_zoom({
-		  selectors: {
-		    zoom_in: '.zoom_in',
-		    zoom_out: '.zoom_out',
-		    zoom_reset: '.zoom_reset'
-		  },
-	onZoomIn: function() {
-			    // Azioni da eseguire quando avviene lo zoom in
-			    
-			    zoom_level += 0.1;
-			    console.log('Zoom in eseguito');
-			    fillTable("${anno}",'${filtro_tipo_pianificazioni}');
-			   
-			  },
-			  onZoomOut: function() {
-			    // Azioni da eseguire quando avviene lo zoom out
-			     zoom_level -= 0.1;
-			    console.log('Zoom out eseguito');
-			    fillTable("${anno}",'${filtro_tipo_pianificazioni}');
-			   
-			  },
-			  onZoomReset: function() {
-			    // Azioni da eseguire quando viene eseguito il ripristino dello zoom
-			     zoom_level = 1;
-			    console.log('Zoom ripristinato');
-			    fillTable("${anno}",'${filtro_tipo_pianificazioni}');
-			    
-			  }
-		});
-	
-	
-	$.page_zoom({
-		  max_zoom: 1.5,
-		  min_zoom: .5,
-		  current_zoom: 1,
-		});
- 
-    $.page_zoom({
-    	  zoom_increment: .1,
-    	});
-    
-	
-
 	      
-	      
+	  $('.zoom_in').off('click').on('click', function(e) {
+		    e.preventDefault();
+		    tableZoom.set(tableZoom.level + tableZoom.step);
+		});
+		$('.zoom_out').off('click').on('click', function(e) {
+		    e.preventDefault();
+		    tableZoom.set(tableZoom.level - tableZoom.step);
+		});
+		$('.zoom_reset').off('click').on('click', function(e) {
+		    e.preventDefault();
+		    tableZoom.set(1);
+		});
 	      
 		
 		 $('#ora_inizio').val("");
@@ -962,30 +947,17 @@ $('#tabPrenotazione tbody td').on('contextmenu', 'div',  function(e) {
 var cellIndex;
 function initContextMenu(permesso){
 	
-	$("#tabPrenotazione tbody td").bind("contextmenu", function (event) {
-		
-	     
-	     // Avoid the real one
-	     event.preventDefault();
+    $('.custom-menu').appendTo('body');   // fuori dal wrapper zoomato
 
-	     var cell = $("#"+event.currentTarget.id).offset();
-	     cellIndex = event.currentTarget.id
+    $("#tabPrenotazione tbody td").bind("contextmenu", function (event) {
+        event.preventDefault();
+        cellIndex = event.currentTarget.id;
 
-	 	      var x  = cell.left -210;
-	 	var y  = cell.top - 210; 
-	     
-
-	     // Show contextmenu
-	     $(".custom-menu").finish().toggle(). 
-	     css({
-	         top: y + "px",
-	         left: x + "px"
-	     });
-	     
-	     
-	     //alert("X:"+(x-240) +"Y:"+ (y-280))
-	 });
-
+        $(".custom-menu").finish().toggle().css({
+            top: event.pageY + "px",
+            left: event.pageX + "px"
+        });
+    });
 
 	 // If the document is clicked somewhere
 	 $(document).bind("mousedown", function (e) {

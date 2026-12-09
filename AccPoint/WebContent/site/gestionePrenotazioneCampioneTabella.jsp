@@ -496,14 +496,18 @@
 								.append($contentContainer);
 
 						// Aggiungi il pulsante al contenitore del pulsante
-						$('<button>').addClass(
-								'button_add btn btn-primary btn-sm').attr('id',
-								'button_add_' + cellId).attr(
-								'onclick',
-								"modalPrenotazione('" + cellId.split("_")[1]
-										+ "', '" + cellId.split("_")[0] + "')")
-								.html('<i class="fa fa-plus"></i>').appendTo(
-										$buttonContainer);
+						$('<button>')
+    .addClass('button_add btn btn-primary btn-sm')
+    .attr('id', 'button_add_' + cellId)
+    .attr('onclick', "modalPrenotazione('" + cellId.split("_")[1] + "', '" + cellId.split("_")[0] + "')")
+    .css({
+        position: 'absolute',
+        top: '4px',
+        left: '4px',
+        'z-index': 300
+    })
+    .html('<i class="fa fa-plus"></i>')
+    .appendTo($(this));
 
 						table = $('#tabPrenotazione').DataTable()
 						table.draw();
@@ -602,7 +606,7 @@
 	$(document).ready(function() {
 	    initializeTimepicker("08:00", "17:00");
 	  
-	    zoom_level = parseFloat(Cookies.get('page_zoom'));
+	
 
 	    initTable("${anno}", '${filtro_tipo_pianificazioni}');   // <-- prima chiamava fillTable
 
@@ -727,8 +731,10 @@
 	        dataType: 'json',
 	        success: function (response) {
 
-	            var lista_prenotazioni = response.lista_prenotazioni || [];
+	        	var lista_prenotazioni = response.lista_prenotazioni || [];
 
+	        	tableZoom.suspend();   // <-- NUOVO
+	        	
 	            $('.riquadro').remove();
 	            $('#tabPrenotazione td')
 	                .removeClass('prenotato')
@@ -920,10 +926,13 @@
 	                scrollToColumn(today - coltoday);
 	            }
 
-	            pleaseWaitDiv.modal('hide');   // chiudo clessidra FASE 2
+	            tableZoom.apply();     // <-- NUOVO
+
+	            pleaseWaitDiv.modal('hide');
 	        },
 	        error: function (xhr, status, error) {
 	            console.error(status);
+	            tableZoom.apply();   // <-- NUOVO
 	            pleaseWaitDiv.modal('hide');
 	        }
 	    });

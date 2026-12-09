@@ -570,6 +570,8 @@ var scrollPos;
 	        var cellId = $(this).attr('id');
 	        var rowId = $(this).closest('tr').attr('id');
 
+	        $('#id_utente').val(rowId)
+	        
 	        // Creazione del contenitore per il pulsante e il contenuto della cella
 	        var $container = $('<div>').css('position', 'relative').css('height', 'auto');
 	        var $buttonContainer = $('<div>').css('position', 'relative').css('top', '0').css('left', '0');
@@ -579,11 +581,18 @@ var scrollPos;
 	        $container.appendTo($(this)).append($buttonContainer).append($contentContainer);
 
 	        // Aggiungi il pulsante al contenitore del pulsante
-	        $('<button>').addClass('button_add btn btn-primary btn-sm')
-	                     .attr('id', 'button_add_' + cellId)
-	                     .attr('onclick', "modalPrenotazione('" + cellId.split("_")[1] + "', '" + cellId.split("_")[0] + "')")
-	                     .html('<i class="fa fa-plus"></i>')
-	                     .appendTo($buttonContainer);
+	       $('<button>')
+    .addClass('button_add btn btn-primary btn-sm')
+    .attr('id', 'button_add_' + cellId)
+    .attr('onclick', "modalPrenotazione('" + cellId.split("_")[1] + "', '" + cellId.split("_")[0] + "')")
+    .css({
+        position: 'absolute',
+        top: '4px',
+        left: '4px',
+        'z-index': 300
+    })
+    .html('<i class="fa fa-plus"></i>')
+    .appendTo($(this));
 
 	        table = $('#tabPrenotazione').DataTable()
 	        table.draw(); 
@@ -716,88 +725,6 @@ function pastePrenotazione(day, veicolo){
 var selectedDiv = null;
 var offsetX;
 var offsetY;
-/* $('#tabPrenotazione tbody td').on('contextmenu', 'div',  function(e) {
-	if($(this).hasClass("riquadro")){
-	    selectedDiv = $(this);
-	    e.preventDefault(); // Prevent default context menu
-	}
-
-}); */
-
-
-
-
-
-
-/* 
-$(document).bind("contextmenu", function(e) {
-	
-	var x  = $('#'+e.target.id).offset().left / zoom_level;
-	var y  = $('#'+e.target.id).offset().top / zoom_level;
-    $(".tooltip").css({left:x, top:y});
-   // $('.tooltip').show();
-    e.preventDefault();
-}); */
-
-/* $(window).on('scroll', function() {
-    var windowScrollTop = $(window).scrollTop();
-    var tableHeaderHeight = $('.dataTables_scrollHead').outerHeight();
-    var scrollPosition = $('.dataTables_scrollBody').outerHeight();
-
-    // Se lo scroll della finestra è inferiore all'altezza dell'header della tabella,
-    // fai in modo che l'header della tabella sia posizionato in alto.
-   // if (windowScrollTop < tableHeaderHeight) {
-   //     $('.dataTables_scrollHead').css('top', -windowScrollTop);
-  // } else {
-        // Altrimenti, fai in modo che l'header della tabella sia posizionato al top della finestra.
-        
-        var windowHeight = $(window).height(); // Altezza della finestra del browser
-var scrollTop = $(window).scrollTop(); // Posizione dello scroll verticale
-var visibleHeight = windowHeight - scrollTop;
-        
-        $('.dataTables_scrollHead').css('top',windowScrollTop - windowHeight);
-  //  }
-}); */
-/*
-$(window).on('scroll', function() {
-    var windowScrollTop = $(window).scrollTop();
-    var tableHeaderHeight = $('.dataTables_scrollHead').outerHeight();
-    var tableHeaderWidth = $('.dataTables_scrollHead').outerWidth();
-    var fixedColumnsHeaderHeight = $('.DTFC_LeftHeadWrapper').outerHeight();
-    var fixedColumnsHeaderWidth = $('.DTFC_LeftHeadWrapper').outerWidth();
-
-
-    
-    var combinedHeaderHeight = tableHeaderHeight + fixedColumnsHeaderHeight;
-    // Se lo scroll della finestra è maggiore dell'altezza dell'header della tabella
-    
-    // sposta l'header sopra la finestra
-  //  if (windowScrollTop >= tableHeaderHeight) {
-	  if (windowScrollTop > combinedHeaderHeight) {
-        $('.dataTables_scrollHead').css({
-            'position': 'fixed',
-            'top': '0',
-            //'left': '0',
-            'width': '100%',
-            'z-index': '99'
-        });
-        
-        $('.DTFC_LeftHeadWrapper').css({
-            'position': 'fixed',
-            'top': '0',
-            'left':fixedColumnsHeaderWidth-102,
-            'z-index': '100', // Livello di z-index inferiore rispetto all'header principale
-        });
-    } else {
-        // Altrimenti, ripristina lo stile predefinito dell'header
-        $('.dataTables_scrollHead, .DTFC_LeftHeadWrapper').css({
-            'position': 'static'
-        });
-    }
-});
-
-*/
-
 
 
 var order = 1;
@@ -828,7 +755,7 @@ $(document).ready(function() {
 
     initializeTimepicker("08:00", "17:00");
 
-    zoom_level = parseFloat(Cookies.get('page_zoom'));
+    
 
     initTable("${anno}", '${filtro_tipo_pianificazioni}');
 
@@ -917,6 +844,8 @@ $(document).ready(function() {
 	            var lista_prenotazioni_con_segnalazione =
 	                response.lista_prenotazioni_con_segnalazione || [];
 
+	            tableZoom.suspend();   // <-- NUOVO
+	            
 	            // Pulizia prima del nuovo caricamento
 	            $('.riquadro').remove();
 
@@ -1846,7 +1775,7 @@ $(document).ready(function() {
 	                status,
 	                error
 	            );
-
+	            tableZoom.apply();   // <-- NUOVO
 	            pleaseWaitDiv.modal('hide');
 	        }
 	    });

@@ -807,7 +807,7 @@
 
 
  <link rel="stylesheet" href="css/prenotazioni.css">
-<script src="plugins/zoom-in-out-entire-page/jquery.page_zoom.min.js"></script>
+
  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/js/bootstrap-timepicker.js"></script> 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1496,25 +1496,9 @@ $(document).ready(function($) {
 		    placeholder: 'Seleziona corso esistente...'
 		});
 	  
-	 $.page_zoom();
-	$.page_zoom({
-		  selectors: {
-		    zoom_in: '.zoom_in',
-		    zoom_out: '.zoom_out',
-		    zoom_reset: '.zoom_reset'
-		  }
-		});
+	  tableZoom.apply();
 	
-	
-	$.page_zoom({
-		  max_zoom: 1.5,
-		  min_zoom: .5,
-		  current_zoom: 1,
-		});
- 
-    $.page_zoom({
-    	  zoom_increment: .1,
-    	});
+
     
 	
 

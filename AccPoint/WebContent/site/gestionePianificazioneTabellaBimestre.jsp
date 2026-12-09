@@ -420,6 +420,55 @@ var selectedDiv = null;
 let savedSearch = localStorage.getItem('lastSearch');
 let indexSearchbox = localStorage.getItem('indexSearch');
 
+var tableZoom = {
+	    key: 'pianificazioneTableZoom',
+	    min: 0.5,
+	    max: 1.5,
+	    step: 0.1,
+	    level: parseFloat(sessionStorage.getItem('pianificazioneTableZoom')) || 1,
+
+	    set: function(value) {
+	        this.level = Math.round(Math.min(this.max, Math.max(this.min, value)) * 10) / 10;
+	        sessionStorage.setItem(this.key, this.level);
+	        this.apply();
+	    },
+
+	    apply: function() {
+	        $('#tabellaWrapperInit').css('zoom', this.level);
+	        this.relayout();
+	    },
+
+	    // DataTables/FixedColumns devono ricalcolare le larghezze dopo lo zoom
+	    relayout: function() {
+	        try {
+	            var $t = $('#tabForPianificazione');
+	            if ($.fn.dataTable && $.fn.dataTable.isDataTable($t)) {
+	                var dt = $t.DataTable();
+	                dt.columns.adjust();
+	                if (typeof dt.fixedColumns === 'function') {
+	                    var fc = dt.fixedColumns();
+	                    if (fc && typeof fc.relayout === 'function') fc.relayout();
+	                }
+	            }
+	        } catch (e) {
+	            console.warn('relayout tabella fallito', e);
+	        }
+	    }
+	};
+
+	$('.zoom_in').on('click', function(e) {
+	    e.preventDefault();
+	    tableZoom.set(tableZoom.level + tableZoom.step);
+	});
+	$('.zoom_out').on('click', function(e) {
+	    e.preventDefault();
+	    tableZoom.set(tableZoom.level - tableZoom.step);
+	});
+	$('.zoom_reset').on('click', function(e) {
+	    e.preventDefault();
+	    tableZoom.set(1);
+	});
+
 $(document).ready(function() {
 	
 	pleaseWaitDiv.modal('show');

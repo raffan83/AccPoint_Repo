@@ -261,7 +261,7 @@ private String voceAction(String url, String icona, String testo) {
 	add(t, gUtility, "tabUtDasmTar", voce("downloadCalver.do?action=calverdesktop", "fa-download", "DasmTar v3.6.1"));
 	add(t, gUtility, "tabUtDasmTarLat", voce("downloadCalver.do?action=dasmtarLat", "fa-download", "DasmTarLAT v1.0.7"));
 	add(t, gUtility, "tabUtDasmTarSe", voce("downloadCalver.do?action=sicurettaElettrica", "fa-download", "DasmTarSE v3.1.1"));
-	add(t, gUtility, "tabUtDasmTarVer", voce("downloadCalver.do?action=dasmtarVerificazione", "fa-download", "DasmTarVER v3.6.1"));
+	add(t, gUtility, "tabUtDasmTarVer", voce("downloadCalver.do?action=dasmtarVerificazione", "fa-download", "DasmTarVER v3.7.1"));
 	add(t, gUtility, "tabUtPrintLabel", voce("downloadCalver.do?action=printLabel", "fa-print", "PrintLabel v1.2.0"));
 	add(t, gUtility, "tabUtLibrerie", voce("downloadCalver.do?action=librerie", "fa-book", "Librerie"));
 	add(t, gUtility, "tabUtConvertitore", voce("downloadCalver.do?action=convertitore", "fa-exchange", "Convertitore"));

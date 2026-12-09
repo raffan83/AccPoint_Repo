@@ -2325,21 +2325,14 @@ public class SendEmailBO {
 
 	public static void main(String[] args) throws Exception {
 		new ContextListener().configCostantApplication();
-		org.hibernate.classic.Session session=SessionFacotryDAO.get().openSession();
-		session.beginTransaction();
-	/*	ForCorsoDTO corso = GestioneFormazioneBO.getCorsoFromId(338, session);
-		//	sendEmailPreavvisoCorso(corso,  session);
-		ForReferenteDTO utente = new ForReferenteDTO();
-		utente.setNome("Edoardo");
-		utente.setCognome("Boccitto");
-		//	utente.setEmail("raffaele.fantini@ncsnetwork.it");
-		sendEmailEfficaciaCorso(corso,utente);
-		*/
+	//	org.hibernate.classic.Session session=SessionFacotryDAO.get().openSession();
+	//	session.beginTransaction();
+
+		sendEmail("raffaele.fantini@ncsnetwork.it", "Test", "Test Invio");
 		
-		VerCertificatoDTO cert =GestioneVerCertificatoBO.getCertificatoById(993, session);
-		sendEmailCertificatoVerificazione(cert, "raffan83@gmail.com", null);
-		session.getTransaction().commit();
-		session.close();
+		
+	//	session.getTransaction().commit();
+	//	session.close();
 		System.out.println("FINITO");
 	}
 }

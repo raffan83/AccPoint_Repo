@@ -337,14 +337,14 @@
 				<text><![CDATA[Page 1 of ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="415" y="682" width="10" height="20" uuid="0b626551-b29c-41cb-8fe5-514c94f1964a"/>
+				<reportElement x="417" y="672" width="13" height="20" uuid="0b626551-b29c-41cb-8fe5-514c94f1964a"/>
 				<textElement>
 					<font size="8" isItalic="true" pdfFontName="Helvetica-Oblique"/>
 				</textElement>
 				<text><![CDATA[k]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="150" y="692" width="10" height="20" uuid="cff51ae1-6861-4bce-8dad-b4270513e8b7"/>
+				<reportElement x="148" y="682" width="22" height="20" uuid="cff51ae1-6861-4bce-8dad-b4270513e8b7"/>
 				<textElement>
 					<font size="8" isItalic="true" pdfFontName="Helvetica-Oblique"/>
 				</textElement>

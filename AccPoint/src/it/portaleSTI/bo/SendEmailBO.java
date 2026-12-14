@@ -1277,7 +1277,12 @@ public class SendEmailBO {
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
-		Properties props = getPropertiesAruba();
+		//Properties props = getPropertiesAruba();
+		
+		HtmlEmail email = getHtmlEmailVianovaCresco();
+		Session session = email.getMailSession(); // server e credenziali Vianova
+		
+		/*
 
 		Session session = Session.getInstance(props, new Authenticator() {
 			protected PasswordAuthentication getPasswordAuthentication() {
@@ -1285,6 +1290,7 @@ public class SendEmailBO {
 
 			}
 		});
+		*/
 
 		String destinatari="";
 		for(ForDocenteDTO docente : pianificazione.getListaDocenti()) {
@@ -1296,7 +1302,7 @@ public class SendEmailBO {
 		destinatari+="segreteria@crescosrl.net,krystelf.iodice@crescosrl.net";
 
 		MimeMessage message = new MimeMessage(session);
-		message.setFrom(new InternetAddress("calver@accpoint.it", "CRESCO - Formazione e consulenza Srl"));
+		message.setFrom(new InternetAddress("segreteria@crescosrl.net", "CRESCO - Formazione e consulenza Srl"));
 		message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(destinatari));
 		message.setSubject("PIANIFICAZIONE CORSO - DATA "+df.format(pianificazione.getData()));
 
@@ -1416,7 +1422,7 @@ public class SendEmailBO {
 		sb.append("SUMMARY:PIANIFICAZIONE CORSO - DATA "+df.format(pianificazione.getData())+"\r\n");
 		sb.append("DESCRIPTION:"+pianificazione.getDescrizione()+"\r\n");
 		sb.append("LOCATION:"+pianificazione.getTipo().getDescrizione()+"\r\n");
-		sb.append("ORGANIZER;CN=CRESCO:mailto:calver@accpoint.it\r\n");
+		sb.append("ORGANIZER;CN=CRESCO:mailto:segreteria@crescosrl.net\r\n");
 
 		sb.append("END:VEVENT\r\n");
 		sb.append("END:VCALENDAR\r\n");
@@ -1488,7 +1494,7 @@ public class SendEmailBO {
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
 
-		HtmlEmail email = getHtmlEmailAruba();
+		HtmlEmail email = getHtmlEmailVianovaCresco();
 
 		for (ForDocenteDTO docente : pianificazione.getListaDocenti()) {
 			if(docente.getEmail()!=null && !docente.getEmail().equals("")) {
@@ -1500,7 +1506,7 @@ public class SendEmailBO {
 		email.addTo("lisa.lombardozzi@crescosrl.net");
 		email.addTo("segreteria@crescosrl.net");
 
-		email.setFrom("calver@accpoint.it", "CRESCO - Formazione e consulenza Srl");
+		email.setFrom("segreteria@crescosrl.net", "CRESCO - Formazione e consulenza Srl");
 
 
 		email.setSubject("Eliminazione pianificazione corso del" + df.format(pianificazione.getData())+" - Commessa: "+pianificazione.getId_commessa());

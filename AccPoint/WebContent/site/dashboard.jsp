@@ -120,6 +120,22 @@
         </div>
       </div>
     </div>
+    
+<c:if test="${userObj.id == 3}">
+  <div id="modaleIncredibile" class="modal fade" role="dialog" aria-labelledby="titoloIncredibile">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Chiudi">&times;</button>
+        <div class="inc-testata"><div class="inc-icona">&#127881;</div></div>
+        <div class="inc-corpo">
+          <h3 id="titoloIncredibile">Incredibile</h3>
+          <button type="button" class="btn inc-bottone" data-dismiss="modal">Fantastico!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</c:if>
+    
       <div id="myModalMessaggio" class="modal" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document">
           <div class="modal-content">
@@ -143,6 +159,26 @@
 <jsp:attribute name="extra_css">
 <link rel="stylesheet" href="https://cdn.datatables.net/select/1.2.2/css/select.dataTables.min.css">
 <style>
+
+
+#modaleIncredibile .modal-dialog { max-width: 420px; margin: 15vh auto; }
+#modaleIncredibile .modal-content { position: relative; overflow: hidden; border: 0; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,.35); text-align: center; }
+#modaleIncredibile.in .modal-dialog { animation: inc-entra .6s cubic-bezier(.2,1.5,.4,1); }
+#modaleIncredibile .close { position: absolute; top: 10px; right: 16px; z-index: 2; color: #fff; opacity: .9; font-size: 28px; }
+.inc-testata { padding: 30px; background: linear-gradient(135deg, var(--accento), #7c3aed); }
+.inc-icona { width: 90px; height: 90px; margin: 0 auto; border-radius: 50%; background: #fff; font-size: 48px; line-height: 90px; }
+.inc-corpo { padding: 24px; }
+.inc-corpo h3 { margin: 0 0 20px; font-size: 26px; font-weight: 700; }
+.inc-bottone, .inc-bottone:hover, .inc-bottone:focus { padding: 10px 34px; border-radius: 30px; background: var(--accento); color: #fff; font-weight: 600; }
+.coriandolo { position: absolute; top: -12px; width: 8px; height: 12px; opacity: 0; pointer-events: none; animation: inc-cade 2.2s ease-in forwards; }
+@keyframes inc-entra { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes inc-cade { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(320px) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #modaleIncredibile.in .modal-dialog { animation: none; }
+  .coriandolo { display: none; }
+}
+
+
   .content-wrapper { --accento: #dd4b39; }
   .skin-blue-light .content-wrapper { --accento: #3c8dbc; }
   .skin-green-light .content-wrapper { --accento: #00a65a; }
@@ -249,9 +285,20 @@ $(document).ready(function () {
       { responsivePriority: 3, targets: 2, type: 'date-euro' }
     ]
   });
-  $('#myModalMessaggio').on('hidden.bs.modal', function () {
-    $(document.body).css('padding-right', '0px');
-  });
+  $('#myModalMessaggio, #modaleIncredibile').on('hidden.bs.modal', function () {
+	  $(document.body).css('padding-right', '0px');
+	});
+  $('#modaleIncredibile').on('shown.bs.modal', function () {
+	  var contenuto = $(this).find('.modal-content');
+	  contenuto.find('.coriandolo').remove();
+	  for (var i = 0; i < 40; i++) {
+	    $('<span class="coriandolo">').css({
+	      left: Math.random() * 100 + '%',
+	      backgroundColor: tinte[i % tinte.length],
+	      animationDelay: Math.random() * 0.8 + 's'
+	    }).appendTo(contenuto);
+	  }
+	}).modal('show');
 
   // Indice 0 = mese corrente, 1 = mese precedente, e cosi' via.
   var numeroMesi = Math.min.apply(null, serie.map(function (s) { return s.length; }));

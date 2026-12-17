@@ -98,7 +98,7 @@
             <div class="grafico"><canvas id="trend_${val.id}"></canvas></div>
           </div>
         </c:forEach>
-      </div>
+  
 
       <div class="riquadro">
         <h2>Bacheca messaggi</h2>
@@ -119,7 +119,7 @@
           </table>
         </div>
       </div>
-
+    </div>
       <div id="myModalMessaggio" class="modal" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document">
           <div class="modal-content">

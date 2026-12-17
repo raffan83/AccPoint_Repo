@@ -490,13 +490,15 @@ public class GestioneMisura extends HttpServlet {
 				
 				PrintWriter out = response.getWriter();
 				
-				if(listaStrumenti.size()!=listaCertificati.size()) {
-				
-				
-		        	myObj.addProperty("successo", false);
-		        	
-				}else {
-					myObj.addProperty("successo", true);
+				SessioneDTO sessioneAttiva = GestioneSessioneBO.getSessioneByIdInterventoAndAbilitato(intervento.getId(), 1);
+
+				if(sessioneAttiva != null) {
+				    myObj.addProperty("successo", false);
+				    myObj.addProperty("messaggio", "Pacchetto già inviato per questo intervento. Ricarica la pagina.");
+				} else if(listaStrumenti.size()!=listaCertificati.size()) {
+				    myObj.addProperty("successo", false);
+				} else {
+				    myObj.addProperty("successo", true);
 				}
 				myObj.addProperty("success", true);
 			
@@ -539,6 +541,16 @@ public class GestioneMisura extends HttpServlet {
 			        if (intervento == null) {
 			            out.write("data: {\"progress\":100, \"fase\": \"Errore\", \"testo\":\"Sessione scaduta o intervento non trovato\", \"success\":false}\n\n");
 			            out.flush();
+			            return;
+			        }
+			        
+			        if (GestioneSessioneBO.getSessioneByIdInterventoAndAbilitato(intervento.getId(), 1) != null) {
+			            myObj.addProperty("success", true);
+			            myObj.addProperty("successo", false);
+			            myObj.addProperty("messaggio", "Pacchetto già inviato. Ricarica la pagina.");
+			            session.getTransaction().commit();
+			            session.close();
+			            response.getWriter().print(myObj);
 			            return;
 			        }
 

@@ -3038,7 +3038,7 @@ $('#non_sovrascrivere').on('ifClicked',function(e){
 		            if (datab.successo) {
 		                inviaPacchettoClienteModal();
 		            } else {
-		                $('#myModalErrorContent').html("Attenzione! Uno o più certificati non sono stati approvati!");
+		            	$('#myModalErrorContent').html(datab.messaggio || "Attenzione! Uno o più certificati non sono stati approvati!");
 		                $('#myModalError').removeClass();
 		                $('#myModalError').addClass("modal modal-danger");
 		                $('#myModalError').modal('show');

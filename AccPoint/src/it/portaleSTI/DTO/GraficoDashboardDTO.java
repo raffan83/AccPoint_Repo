@@ -14,8 +14,9 @@ public class GraficoDashboardDTO  implements Cloneable {
 	private List<Integer> listaCertificatiAltro = new ArrayList<>();
 	private int itemInLavorazione =0;
 	private int itemFornitori=0;
-	private int itemLavoratiInIngresso=0;
+	private int itemLavoratiInMagazzino=0;
 	private int itemLavoratiInSpedizione=0;
+	private int itemSpediti=0;
 	
 	
 	
@@ -27,7 +28,7 @@ public class GraficoDashboardDTO  implements Cloneable {
 
 	public GraficoDashboardDTO(List<Integer> listaCertificatiLAT, List<Integer> listaCertificatiSVT,
 			List<Integer> listaCertificatiRDT, List<Integer> listaCertificatiRDP, List<Integer> listaCertificatiSE,
-			int itemInLavorazione, int itemFornitori, int itemLavoratiInIngresso, int itemLavoratiInSpedizione) {
+			int itemInLavorazione, int itemFornitori, int itemLavoratiInMagazzino, int itemLavoratiInSpedizione, int itemSpediti) {
 		super();
 		this.listaCertificatiLAT = listaCertificatiLAT;
 		this.listaCertificatiSVT = listaCertificatiSVT;
@@ -36,8 +37,9 @@ public class GraficoDashboardDTO  implements Cloneable {
 		this.listaCertificatiSE = listaCertificatiSE;
 		this.itemInLavorazione = itemInLavorazione;
 		this.itemFornitori = itemFornitori;
-		this.itemLavoratiInIngresso = itemLavoratiInIngresso;
+		this.itemLavoratiInMagazzino = itemLavoratiInMagazzino;
 		this.itemLavoratiInSpedizione = itemLavoratiInSpedizione;
+		this.itemSpediti = itemSpediti;
 	}
 
 
@@ -111,13 +113,13 @@ public class GraficoDashboardDTO  implements Cloneable {
 	}
 
 
-	public int getItemLavoratiInIngresso() {
-		return itemLavoratiInIngresso;
+	public int getItemLavoratiInMagazzino() {
+		return itemLavoratiInMagazzino;
 	}
 
 
-	public void setItemLavoratiInIngresso(int itemLavoratiInIngresso) {
-		this.itemLavoratiInIngresso = itemLavoratiInIngresso;
+	public void setItemLavoratiInMagazzino(int itemLavoratiInMagazzino) {
+		this.itemLavoratiInMagazzino = itemLavoratiInMagazzino;
 	}
 
 
@@ -138,6 +140,16 @@ public class GraficoDashboardDTO  implements Cloneable {
 
 	public void setListaCertificatiAltro(List<Integer> listaCertificatiAltro) {
 		this.listaCertificatiAltro = listaCertificatiAltro;
+	}
+
+
+	public int getItemSpediti() {
+		return itemSpediti;
+	}
+
+
+	public void setItemSpediti(int itemSpediti) {
+		this.itemSpediti = itemSpediti;
 	}
 	
 	

@@ -87,6 +87,7 @@ import it.portaleSTI.bo.GestioneAnagraficaRemotaBO;
 import it.portaleSTI.bo.GestioneCommesseBO;
 import it.portaleSTI.bo.GestioneCompanyBO;
 import it.portaleSTI.bo.GestioneConfigurazioneClienteBO;
+import it.portaleSTI.bo.GestioneGraficiDashboardBO.ItemMagazzinoDTO;
 import it.portaleSTI.bo.GestioneInterventoBO;
 import it.portaleSTI.bo.GestioneStrumentoBO;
 import it.portaleSTI.bo.GestioneUtenteBO;
@@ -5049,6 +5050,7 @@ public static int getListaItemInLavorazioneMag(int stato_item,Connection con) th
 	    "    WHERE ip2.id_item = ip.id_item " +
 	    ")";
     
+    
 
          pst = con.prepareStatement(query); 
     	 pst.setInt(1, stato_item);  // 1 in lavorazione;  2 lavorato
@@ -5072,6 +5074,104 @@ public static int getListaItemInLavorazioneMag(int stato_item,Connection con) th
     }
 
     return item;
+}
+
+public static ArrayList<ItemMagazzinoDTO> getListaItemUltimoPaccoApertoMag(
+        Connection con) throws Exception {
+
+    ArrayList<ItemMagazzinoDTO> lista = new ArrayList<>();
+
+    PreparedStatement pst = null;
+    ResultSet rs = null;
+
+    try {
+/*
+        String query =
+                "SELECT ip.id_item, " +
+                "       ip.id_pacco, " +
+                "       ip.quantita, " +
+                "       p.id_stato_lavorazione, " +
+                "       p.origine, " +
+                "       i.stato AS stato_item " +
+                "FROM mag_pacco p " +
+                "INNER JOIN mag_item_pacco ip ON ip.id_pacco = p.id " +
+                "INNER JOIN mag_item i ON i.id = ip.id_item " +
+                "INNER JOIN ( " +
+                "    SELECT ip2.id_item, " +
+                "           MAX(ip2.id_pacco) AS max_id_pacco " +
+                "    FROM mag_item_pacco ip2 " +
+                "    INNER JOIN mag_pacco p2 ON p2.id = ip2.id_pacco " +
+                "    WHERE p2.chiuso = 0 " +
+                "    GROUP BY ip2.id_item " +
+                ") ult ON ult.id_item = ip.id_item " +
+                "      AND ult.max_id_pacco = ip.id_pacco " +
+                "WHERE p.chiuso = 0 " +
+                "AND i.id_tipo IN (1, 2, 3)";
+*/
+    	
+    	 String query =
+                 "SELECT ip.id_item, " +
+                 "       ip.id_pacco, " +
+                 "       ip.quantita, " +
+                 "       p.id_stato_lavorazione, " +
+                 "       p.origine, " +
+                 "       i.stato AS stato_item, " +
+                 "       i.id_tipo, " +
+                 "       r.id_stato_rilievo, " +
+                 "       s.__id AS id_strumento " +
+                 "FROM mag_pacco p " +
+                 "INNER JOIN mag_item_pacco ip ON ip.id_pacco = p.id " +
+                 "INNER JOIN mag_item i ON i.id = ip.id_item " +
+                 "LEFT JOIN strumento s ON s.__id = i.id_tipo_proprio " +
+                 "LEFT JOIN ril_misura_rilievo r ON i.id_tipo_proprio = r.id " +
+                 "                              AND i.id_tipo = 4 " +
+                 "INNER JOIN ( " +
+                 "    SELECT ip2.id_item, " +
+                 "           MAX(ip2.id_pacco) AS max_id_pacco " +
+                 "    FROM mag_item_pacco ip2 " +
+                 "    INNER JOIN mag_pacco p2 ON p2.id = ip2.id_pacco " +
+                 "    WHERE p2.chiuso = 0 " +
+                 "    GROUP BY ip2.id_item " +
+                 ") ult ON ult.id_item = ip.id_item " +
+                 "      AND ult.max_id_pacco = ip.id_pacco " +
+                 "WHERE p.chiuso = 0 " +
+                 "AND (i.id_tipo IN (1, 2, 3) " +
+                 "     OR (i.id_tipo = 4 AND r.id IS NOT NULL))";
+
+         pst = con.prepareStatement(query);
+         rs = pst.executeQuery();
+
+         while (rs.next()) {
+
+             ItemMagazzinoDTO item = new ItemMagazzinoDTO();
+
+             item.setId_item(rs.getInt("id_item"));
+             item.setId_pacco(rs.getInt("id_pacco"));
+             item.setQuantita(rs.getInt("quantita"));
+             item.setId_stato_lavorazione(rs.getInt("id_stato_lavorazione"));
+             item.setOrigine(rs.getString("origine"));
+             item.setStato_item(rs.getInt("stato_item"));
+             item.setId_tipo(rs.getInt("id_tipo"));
+             item.setId_stato_rilievo(rs.getInt("id_stato_rilievo"));
+             item.setId_strumento(rs.getInt("id_strumento"));
+
+             lista.add(item);
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        throw e;
+
+    } finally {
+
+        if (rs != null)
+            rs.close();
+
+        if (pst != null)
+            pst.close();
+    }
+
+    return lista;
 }
 
 public static int getListaItemFornitori(Connection con) throws Exception {

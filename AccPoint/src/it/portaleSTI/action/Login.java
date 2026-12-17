@@ -65,13 +65,15 @@ public class Login extends HttpServlet {
 	 */
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		Session hsession = null;
 		try {
 			// TODO Auto-generated method stub
 			if(request.getSession().getAttribute("userObj")!=null)
 	        {
 				
 				UtenteDTO utente = (UtenteDTO)request.getSession().getAttribute("userObj");
-				Session hsession = SessionFacotryDAO.get().openSession();
+				hsession = SessionFacotryDAO.get().openSession();
 				RequestDispatcher dispatcher;
 				
 				GestioneUtenteBO.updateUltimoAccesso(utente.getId());
@@ -216,64 +218,14 @@ public class Login extends HttpServlet {
 			        
 					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardCliente.jsp");
 					
-				}else if(utente.checkPermesso("GRAFICI_TREND")) {
-					ArrayList<TipoTrendDTO> tipoTrend = (ArrayList<TipoTrendDTO>)GestioneTrendBO.getListaTipoTrendAttivi(hsession);
-					String tipoTrendJson = new Gson().toJson(tipoTrend);
-	
-					ArrayList<TrendDTO> trend = (ArrayList<TrendDTO>)GestioneTrendBO.getListaTrendAttiviUser(""+utente.getCompany().getId(),hsession);
-					Gson gson = new GsonBuilder().setDateFormat("M/yyyy").create();
-					String trendJson = gson.toJson(trend);
-					
-	        		request.getSession().setAttribute("tipoTrend", tipoTrend);
-	        		request.getSession().setAttribute("trend", trend);
-	        		request.getSession().setAttribute("trendJson", trendJson);
-	        		request.getSession().setAttribute("tipoTrendJson", tipoTrendJson);
-	        		request.getSession().setAttribute("tipoTrendJson", tipoTrendJson);
-	        		
-	        		/*
-	        		 * In caso di ripristino alla Dash precedente commentare tutto quello che
-	        		 * segue fino al dispatcher e utilizzare come jsp dashboard_old.jsp
-	        		 */
-	        		GraficoDashboardDTO graficoDash = GestioneGraficiDashboardBO.getGraficiDash();
-	        		
-	        		
-	        		Gson gsonCertificati = new Gson();
+				} else if (utente.checkPermesso("GRAFICI_TREND")) {
 
-	        		request.getSession().setAttribute(
-	        		    "certificatiLATJson",
-	        		    gsonCertificati.toJson(graficoDash.getListaCertificatiLAT())
-	        		);
+				    caricaDashboard(request, utente, hsession);
 
-	        		request.getSession().setAttribute(
-	        		    "certificatiSVTJson",
-	        		    gsonCertificati.toJson(graficoDash.getListaCertificatiSVT())
-	        		);
+				    dispatcher = getServletContext()
+				            .getRequestDispatcher("/site/dashboard.jsp");
 
-	        		request.getSession().setAttribute(
-	        		    "certificatiRDTJson",
-	        		    gsonCertificati.toJson(graficoDash.getListaCertificatiRDT())
-	        		);
-
-	        		request.getSession().setAttribute(
-	        		    "certificatiRDPJson",
-	        		    gsonCertificati.toJson(graficoDash.getListaCertificatiRDP())
-	        		);
-
-	        		request.getSession().setAttribute(
-	        		    "certificatiSEJson",
-	        		    gsonCertificati.toJson(graficoDash.getListaCertificatiSE())
-	        		);
-	        	
-	        		
-	        		
-	        		request.getSession().setAttribute("itemInLavorazione", graficoDash.getItemInLavorazione());
-	        		request.getSession().setAttribute("itemFornitori", graficoDash.getItemFornitori());
-	        		request.getSession().setAttribute("itemLavoratiInIngresso", graficoDash.getItemLavoratiInIngresso());
-	        		request.getSession().setAttribute("itemLavoratiInSpedizione", graficoDash.getItemLavoratiInSpedizione());
-	      
-					
-					dispatcher = getServletContext().getRequestDispatcher("/site/dashboard.jsp");
-				}  else if(utente.checkRuolo("F3")  || utente.checkRuolo("F2")){
+				} else if(utente.checkRuolo("F3")  || utente.checkRuolo("F2")){
 					
 					Connection con = DirectMySqlDAO.getConnection();
 					
@@ -364,7 +316,11 @@ public class Login extends HttpServlet {
 		       	     request.getSession().setAttribute("exception", e);
 		    		 RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/site/error.jsp");
 		    	     dispatcher.forward(request,response);	
-		} 
+		} finally {
+		    if (hsession != null && hsession.isOpen()) {
+		        hsession.close();
+		    }
+		}
 	}
 
 	/**
@@ -372,13 +328,13 @@ public class Login extends HttpServlet {
 	 */
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+		Session session = null;
 		
 	//	if(Utility.validateSession(request,response,getServletContext()))return;
-		Session session = SessionFacotryDAO.get().openSession();
+
 		SimpleDateFormat df = new SimpleDateFormat("hh:mm:ss:sss");
 		try{
-			
+			session = SessionFacotryDAO.get().openSession();
 		    response.setContentType("text/html");
 	        
 		    String user=request.getParameter("uid");
@@ -565,67 +521,8 @@ public class Login extends HttpServlet {
 						
 					}else if(utente.checkPermesso("GRAFICI_TREND")) {
  
-			        		ArrayList<TipoTrendDTO> tipoTrend = (ArrayList<TipoTrendDTO>)GestioneTrendBO.getListaTipoTrendAttivi(session);
-			        		String tipoTrendJson = new Gson().toJson(tipoTrend);
-		
-			        		ArrayList<TrendDTO> trend = (ArrayList<TrendDTO>)GestioneTrendBO.getListaTrendAttiviUser(""+utente.getCompany().getId(),session);
-			        		Gson gson = new GsonBuilder().setDateFormat("M/yyyy").create();
-			        		String trendJson = gson.toJson(trend);
-		
-			        		ArrayList<BachecaDTO> lista_messaggi = GestioneBachecaBO.getMessaggiPerUtente(utente.getId(), session);
-							request.getSession().setAttribute("lista_messaggi", lista_messaggi);
-							
-						
-							GraficoDashboardDTO graficoDash = GestioneGraficiDashboardBO.getGraficiDash();
-							
-			        		request.getSession().setAttribute("tipoTrend", tipoTrend);
-			        		request.getSession().setAttribute("trend", trend);
-			        		request.getSession().setAttribute("trendJson", trendJson);
-			        		request.getSession().setAttribute("tipoTrendJson", tipoTrendJson);
-			        		request.getSession().setAttribute("tipoTrendJson", tipoTrendJson);
-			        	
-			        		Gson gsonCertificati = new Gson();
-
-			        		request.getSession().setAttribute(
-			        		    "certificatiLATJson",
-			        		    gsonCertificati.toJson(graficoDash.getListaCertificatiLAT())
-			        		);
-
-			        		request.getSession().setAttribute(
-			        		    "certificatiSVTJson",
-			        		    gsonCertificati.toJson(graficoDash.getListaCertificatiSVT())
-			        		);
-
-			        		request.getSession().setAttribute(
-			        		    "certificatiRDTJson",
-			        		    gsonCertificati.toJson(graficoDash.getListaCertificatiRDT())
-			        		);
-
-			        		request.getSession().setAttribute(
-			        		    "certificatiRDPJson",
-			        		    gsonCertificati.toJson(graficoDash.getListaCertificatiRDP())
-			        		);
-
-			        		request.getSession().setAttribute(
-			        		    "certificatiSEJson",
-			        		    gsonCertificati.toJson(graficoDash.getListaCertificatiSE())
-			        		);
-			        		
-			        		request.getSession().setAttribute(
-				        		    "certificatiAltroJson",
-				        		    gsonCertificati.toJson(graficoDash.getListaCertificatiAltro())
-				        		);
-				        	
-			        	
-			        		
-			        		
-			        		request.getSession().setAttribute("itemInLavorazione", graficoDash.getItemInLavorazione());
-			        		request.getSession().setAttribute("itemFornitori", graficoDash.getItemFornitori());
-			        		request.getSession().setAttribute("itemLavoratiInIngresso", graficoDash.getItemLavoratiInIngresso());
-			        		request.getSession().setAttribute("itemLavoratiInSpedizione", graficoDash.getItemLavoratiInSpedizione());
-			        
-			        		
-			        		dispatcher = getServletContext().getRequestDispatcher("/site/dashboard.jsp");
+						caricaDashboard(request, utente, session);
+		        		dispatcher = getServletContext().getRequestDispatcher("/site/dashboard.jsp");
 			        		
 			        		
 					}  else if(utente.checkRuolo("F3") || utente.checkRuolo("F2")){
@@ -722,9 +619,49 @@ public class Login extends HttpServlet {
        	     request.getSession().setAttribute("exception", ex);
     		 RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/site/error.jsp");
     	     dispatcher.forward(request,response);	
-    	}  
+    	}  finally {
+    	    if (session != null && session.isOpen()) {
+    	        session.close();
+    	    }
+    	}
 	}
 
-	
+	private void caricaDashboard(HttpServletRequest request,
+            UtenteDTO utente,
+            Session session) throws Exception {
+
+ArrayList<TipoTrendDTO> tipoTrend = (ArrayList<TipoTrendDTO>)GestioneTrendBO.getListaTipoTrendAttivi(session);
+String tipoTrendJson = new Gson().toJson(tipoTrend);
+ArrayList<TrendDTO> trend = (ArrayList<TrendDTO>)GestioneTrendBO.getListaTrendAttiviUser(""+utente.getCompany().getId(),session);
+Gson gson = new GsonBuilder().setDateFormat("M/yyyy").create();
+String trendJson = gson.toJson(trend);
+ArrayList<BachecaDTO> lista_messaggi = GestioneBachecaBO.getMessaggiPerUtente(utente.getId(), session);
+request.getSession().setAttribute("lista_messaggi", lista_messaggi);
+GraficoDashboardDTO graficoDash = GestioneGraficiDashboardBO.getGraficiDash();
+request.getSession().setAttribute("tipoTrend", tipoTrend);
+request.getSession().setAttribute("trend", trend);
+request.getSession().setAttribute("trendJson", trendJson);
+request.getSession().setAttribute("tipoTrendJson", tipoTrendJson);
+Gson gsonCertificati = new Gson();
+request.getSession().setAttribute("certificatiLATJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiLAT()));
+request.getSession().setAttribute("certificatiSVTJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiSVT()));
+request.getSession().setAttribute("certificatiRDTJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiRDT()));
+request.getSession().setAttribute("certificatiRDPJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiRDP()));
+request.getSession().setAttribute("certificatiSEJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiSE()));
+request.getSession().setAttribute("certificatiAltroJson",
+gsonCertificati.toJson(graficoDash.getListaCertificatiAltro()));
+request.getSession().setAttribute("itemInLavorazione", graficoDash.getItemInLavorazione());
+request.getSession().setAttribute("itemFornitori", graficoDash.getItemFornitori());
+request.getSession().setAttribute("itemLavoratiInMagazzino", graficoDash.getItemLavoratiInMagazzino());
+// Compatibilita con le JSP che utilizzano il nome precedente.
+request.getSession().setAttribute("itemLavoratiInIngresso", graficoDash.getItemLavoratiInMagazzino());
+request.getSession().setAttribute("itemLavoratiInSpedizione", graficoDash.getItemLavoratiInSpedizione());
+request.getSession().setAttribute("itemSpediti", graficoDash.getItemSpediti());
+}
 
 }

@@ -98,9 +98,8 @@
             <div class="grafico"><canvas id="trend_${val.id}"></canvas></div>
           </div>
         </c:forEach>
-      </div>
-
-      <div class="riquadro">
+        
+             <div class="riquadro">
         <h2>Bacheca messaggi</h2>
         <div class="table-responsive mailbox-messages">
           <table id="tabBacheca" class="table table-hover" width="100%">
@@ -119,6 +118,9 @@
           </table>
         </div>
       </div>
+      </div>
+
+ 
 
       <div id="myModalMessaggio" class="modal" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document">

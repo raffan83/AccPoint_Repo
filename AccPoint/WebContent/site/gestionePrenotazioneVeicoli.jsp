@@ -478,19 +478,16 @@ function addTrimestre(data_fine, anno){
 	callAction('gestioneParcoAuto.do?action=gestione_prenotazioni&move=forward&data_inizio='+data_fine+'&anno='+$('#anno').val());
 }
 
-function vaiAOggi(anno){
-	
+function vaiAOggi(anno) {
 
-	$('#anno').val(parseInt(anno));
-	$('#anno').change()
+    $('#anno').val(parseInt(anno, 10))
+              .trigger('change.select2');
 
-
-callAction('gestioneParcoAuto.do?action=gestione_prenotazioni&anno='+$('#anno').val());
-
-
-	
+    callAction(
+        'gestioneParcoAuto.do?action=gestione_prenotazioni&anno='
+        + $('#anno').val()
+    );
 }
-
 $('#anno').change(function(){
 	var value = $('#anno').val();
 	var commesse = $('#commesse').val();
@@ -720,7 +717,7 @@ function nuovaPrenotazione(){
 				
 				 $('.modal-backdrop').hide();
 			}else{
-				$('#myModalErrorContent').html(data.messaggio);
+				$('#myModalErrorContent').html(datab.messaggio);
 			  	$('#myModalError').removeClass();
 				$('#myModalError').addClass("modal modal-danger");
 				$('#report_button').show();
@@ -809,21 +806,42 @@ $('#stato').change(function(){
 });
 
 var tableZoom = {
+
 	    key: 'prenotazioniTableZoom',
 	    min: 0.5,
 	    max: 1.5,
 	    step: 0.1,
+
 	    level: parseFloat(sessionStorage.getItem('prenotazioniTableZoom')) || 1,
 
 	    set: function(value) {
-	        this.level = Math.round(Math.min(this.max, Math.max(this.min, value)) * 10) / 10;
+	        this.level = Math.round(
+	            Math.min(this.max, Math.max(this.min, value)) * 10
+	        ) / 10;
+
 	        sessionStorage.setItem(this.key, this.level);
 	        this.apply();
 	    },
+
 	    apply: function() {
 	        $('#tabellaWrapperInit').css('zoom', this.level);
+
+	        requestAnimationFrame(function() {
+	            // adatta la tabella alla nuova larghezza disponibile
+	            if (window.table && table.columns) {
+	                table.columns.adjust();
+
+	                var fc = table.fixedColumns && table.fixedColumns();
+	                if (fc && fc.relayout) {
+	                    fc.relayout();
+	                }
+	            }
+
+	            // solo dopo il ricalcolo si riposiziona lo scroll
+	            requestAnimationFrame(scrollToToday);
+	        });
 	    },
-	    // da usare PRIMA di misurare/disegnare i riquadri
+
 	    suspend: function() {
 	        $('#tabellaWrapperInit').css('zoom', 1);
 	    }
@@ -936,28 +954,31 @@ function initContextMenu(permesso){
 	         
 	        	 
 	         
-	     case 'copy':
-             // Implement copy functionality
-              if (selectedDiv) {
-             	 
-             	 cellCopy = selectedDiv[0].id.split("_")[1];
-             	 
-             var divData = selectedDiv.text();
-             console.log('Copy:', divData);
-         } else {
-             console.log('No div selected to copy.');
-         }
-             break;
-         case 'paste':
-             
-         	if(cellCopy!=null){
-         		
-         		pastePrenotazione(cellIndex.split("_")[1], cellIndex.split("_")[0])
-         		
-         	}
-         	                	
-            
-             break;
+	         case 'copy':
+
+	        	    if (selectedDiv && selectedDiv.length > 0) {
+
+	        	        cellCopy = selectedDiv[0].id.split("_")[1];
+
+	        	        sessionStorage.setItem("prenotazioneCopiata", cellCopy);
+
+	        	        console.log("Prenotazione copiata:", cellCopy);
+	        	    }
+
+	        	    break;
+	         case 'paste':
+
+	        	    cellCopy = sessionStorage.getItem("prenotazioneCopiata");
+
+	        	    if (cellCopy != null) {
+
+	        	        pastePrenotazione(
+	        	            cellIndex.split("_")[1],
+	        	            cellIndex.split("_")[0]
+	        	        );
+	        	    }
+
+	        	    break;
          case 'delete':
              // Implement delete functionality
              if (selectedDiv) {

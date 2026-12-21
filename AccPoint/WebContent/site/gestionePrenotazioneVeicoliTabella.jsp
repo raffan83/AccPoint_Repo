@@ -68,7 +68,9 @@ int anno = (Integer) request.getSession().getAttribute("anno");
         if(localDate.getDayOfWeek().getValue() == 6 || localDate.getDayOfWeek().getValue() == 7){
       %>
      <!-- Weekend -->
-<th class="weekend" style="text-align:center">
+<th class="weekend"
+    style="text-align:center"
+    data-date="<%=localDate%>">
   <div class="day-header-pill">
     <span class="day-name"><c:out value="<%=dayOfWeekString %>"></c:out></span>
     <span class="day-date"><fmt:formatDate value="<%= date %>" pattern="dd/MM" /></span>
@@ -76,7 +78,9 @@ int anno = (Integer) request.getSession().getAttribute("anno");
 </th>
             
             <%}else if(festivitaItaliane.contains(localDate)){ %>
-             <th class="weekend" style="text-align:center">
+        <th class="weekend"
+    style="text-align:center"
+    data-date="<%=localDate%>">
   <div class="day-header-pill">
     <span class="day-name"><c:out value="<%=dayOfWeekString %>"></c:out></span>
     <span class="day-date"><fmt:formatDate value="<%= date %>" pattern="dd/MM" /></span>
@@ -84,7 +88,8 @@ int anno = (Integer) request.getSession().getAttribute("anno");
 </th>
             <%}else{ %>
       
-     <th style="text-align:center">
+    <th style="text-align:center"
+    data-date="<%=localDate%>">
   <div class="day-header-pill">
     <span class="day-name"><c:out value="<%=dayOfWeekString %>"></c:out></span>
     <span class="day-date"><fmt:formatDate value="<%= date %>" pattern="dd/MM" /></span>
@@ -175,9 +180,11 @@ int anno = (Integer) request.getSession().getAttribute("anno");
         String dataTooltip = java.time.LocalDate.ofYearDay(yearToUse, dayOfYearToUse)
                 .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     %>
-    <td id="${veicolo.id}_<%=cellDayId%>"
-        style="position:relative"
-        title="<%=dataTooltip%>"></td>
+   <td id="${veicolo.id}_<%=cellDayId%>"
+    style="position:relative"
+    title="<%=dataTooltip%>"
+    data-date="<%=dataTooltip%>">
+</td>
 </c:forEach>
   <%--   </c:forEach> --%>
          
@@ -670,31 +677,35 @@ function pastePrenotazione(day, veicolo){
 		$('#stato').change();
 	
 		
-		
-		var currentYear = new Date().getFullYear()
-		var dayValue = parseInt(day);
-		var localDate = new Date(Date.UTC(currentYear, 0, dayValue));
-		var d = localDate.getUTCDate();
-		var month = localDate.getUTCMonth() + 1; 
-		var year = localDate.getUTCFullYear();
-		var formattedDateInizio = ('0' + d).slice(-2) + '/' + ('0' + month).slice(-2) + '/' + year;
-		
-		$('#data_inizio').val(formattedDateInizio);
+		var dataCella = $('#' + veicolo + "_" + day).attr('data-date');
+
+		// Data della cella di destinazione
+		var dataInizio = moment(dataCella, "DD/MM/YYYY", true);
+
+		// Date della prenotazione originale
+		var dataInizioOriginale = moment(
+		    prenotazione.data_inizio_prenotazione.split(" ")[0],
+		    "DD/MM/YYYY",
+		    true
+		);
+
+		var dataFineOriginale = moment(
+		    prenotazione.data_fine_prenotazione.split(" ")[0],
+		    "DD/MM/YYYY",
+		    true
+		);
+
+		// Calcolo della durata della prenotazione originale
+		var lunghezzaIntervallo = dataFineOriginale.diff(
+		    dataInizioOriginale, 'days'
+		);
+
+		// Calcolo della nuova data di fine
+		var dataFine = dataInizio.clone().add(lunghezzaIntervallo, 'days');
+
+		$('#data_inizio').val(dataInizio.format("DD/MM/YYYY"));
+		$('#data_fine').val(dataFine.format("DD/MM/YYYY"));
 	
-		
-		var lunghezzaIntervallo = prenotazione.cella_fine - prenotazione.cella_inizio;
-		
-		if(lunghezzaIntervallo>0){
-			var dayValue = parseInt(day)+lunghezzaIntervallo;
-			var localDate = new Date(Date.UTC(currentYear, 0, dayValue));
-			var d = localDate.getUTCDate();
-			var month = localDate.getUTCMonth() + 1; 
-			var year = localDate.getUTCFullYear();
-			var formattedDateFine= ('0' + d).slice(-2) + '/' + ('0' + month).slice(-2) + '/' + year;
-		}else{
-			var formattedDateFine=formattedDateInizio;
-		}
-		$('#data_fine').val(formattedDateFine);
 		$('#ora_inizio').val(prenotazione.data_inizio_prenotazione.split(" ")[1]);
 		$('#ora_fine').val(prenotazione.data_fine_prenotazione.split(" ")[1]);
 			initializeTimepicker(prenotazione.data_inizio_prenotazione.split(" ")[1], prenotazione.data_fine_prenotazione.split(" ")[1]);
@@ -731,7 +742,7 @@ var order = 1;
 
 var permesso = "${userObj.checkPermesso('GESTIONE_PARCO_AUTO_ADMIN')}";
 
-var cellCopy;
+var cellCopy = sessionStorage.getItem("prenotazioneCopiata");
 
 $(document)
 .off('input', '#inputsearchtable_0')
@@ -1724,44 +1735,14 @@ $(document).ready(function() {
 	            );
 
 	          
-	            /*
-	             * ==========================================================
-	             * SCROLL ALLA SETTIMANA CORRENTE
-	             * ==========================================================
-	             */
+	         // Ripristino dello zoom precedentemente impostato
+	         tableZoom.apply();
 
-	            var today = "${today}";
+	         requestAnimationFrame(function() {
+    scrollToToday();
+    });
 
-	            if (
-	                parseInt(today, 10) >
-	                parseInt("${daysNumber}", 10)
-	            ) {
-
-	                today = null;
-
-	            } else {
-
-	                order =
-	                    parseInt(today, 10) + 3;
-	            }
-
-
-	            if (today != null) {
-
-	                var coltoday =
-	                    getDaysUntilMonday(
-	                        parseInt(today, 10),
-	                        parseInt("${start_date}", 10)
-	                    ) + 1;
-
-	                scrollToColumn(
-	                    parseInt(today, 10) -
-	                    coltoday
-	                );
-	            }
-
-
-	            pleaseWaitDiv.modal('hide');
+	         pleaseWaitDiv.modal('hide');
 
 	            // Se vuoi riattivare i tooltip:
 	            // $('[data-toggle="tooltip"]').tooltip();
@@ -1868,5 +1849,54 @@ function recalcolaAltezzeRighe() {
         var newHeight = maxBottom > 0 ? maxBottom + 10 : 42;
         row.children('td').height(newHeight);
     });
+}
+
+function scrollToToday() {
+
+    var lunedi = moment().startOf('isoWeek').format('YYYY-MM-DD');
+    var domenica = moment().endOf('isoWeek').format('YYYY-MM-DD');
+
+    var wrapper = $('#tabPrenotazione_wrapper');
+    var scrollBody = wrapper.find('.dataTables_scrollBody').first();
+    var scrollHead = wrapper.find('.dataTables_scrollHead').first();
+    var headers = scrollHead.find('thead th');
+
+    // primo giorno della settimana attuale presente in tabella
+    var colonnaSettimana = headers.filter(function() {
+        var data = $(this).attr('data-date');
+        return data && data >= lunedi && data <= domenica;
+    }).first();
+
+    // prima colonna dopo le tre fisse
+    var primaColonna = headers.eq(3);
+
+    if (!colonnaSettimana.length || !scrollBody.length) {
+        return;
+    }
+
+    // offsetLeft non è influenzato dallo zoom
+    var posizione = colonnaSettimana[0].offsetLeft - primaColonna[0].offsetLeft;
+
+    // aggiunge spazio a destra, se serve, per poter portare la settimana a sinistra
+    scrollBody.add(scrollHead).each(function() {
+        var contenitore = $(this);
+        var spazio = contenitore.children('.spazio-scroll');
+
+        if (!spazio.length) {
+            spazio = $('<div class="spazio-scroll"></div>').appendTo(contenitore);
+        }
+
+        spazio.css({
+            position: 'absolute',
+            top: 0,
+            width: 1,
+            height: 1,
+            left: posizione + this.clientWidth - 1
+        });
+    });
+
+    scrollBody.stop(true).scrollLeft(posizione);
+    scrollHead.scrollLeft(posizione);
+    scrollBody.trigger('scroll');
 }
 </script>

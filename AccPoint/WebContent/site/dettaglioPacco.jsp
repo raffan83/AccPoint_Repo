@@ -1918,7 +1918,8 @@ String permesso = "0";
 
  <script type="text/javascript">
  
- var attivita_json = JSON.parse('${attivita_json}');
+ //var attivita_json = JSON.parse('${attivita_json}');
+ var attivita_json = ${empty attivita_json ? '[]' : attivita_json};
  
  nuovo= false;
  var rows_accettazione = ${lista_item_pacco.size()};

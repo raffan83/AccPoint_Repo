@@ -863,6 +863,7 @@ public class Utility extends HttpServlet {
 			return decrypted_msg;
 		}
 
+		/*
 		public static ArrayList<Integer> getYearList() {
 			
 			ArrayList<Integer> yearList=new ArrayList<Integer>();
@@ -880,6 +881,19 @@ public class Utility extends HttpServlet {
 			yearList.add(2026);
 			
 			return yearList;
+		}
+		*/
+		public static ArrayList<Integer> getYearList() {
+
+		    ArrayList<Integer> yearList = new ArrayList<Integer>();
+
+		    int currentYear = Calendar.getInstance().get(Calendar.YEAR);
+
+		    for (int year = 2017; year <= currentYear; year++) {
+		        yearList.add(year);
+		    }
+
+		    return yearList;
 		}
 		
 		public static Double[] calcolaTolleranze(Double nominale, RilSimboloDTO ril_simbolo, String classe_tolleranza) {

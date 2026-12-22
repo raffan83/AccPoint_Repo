@@ -216,14 +216,14 @@ public class Login extends HttpServlet {
 			      
 			     
 			        
-					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardCliente_new.jsp");
+					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardCliente.jsp");
 					
 				} else if (utente.checkPermesso("GRAFICI_TREND")) {
 
 				    caricaDashboard(request, utente, hsession);
 
 				    dispatcher = getServletContext()
-				            .getRequestDispatcher("/site/dashboardNew.jsp");
+				            .getRequestDispatcher("/site/dashboard.jsp");
 
 				} else if(utente.checkRuolo("F3")  || utente.checkRuolo("F2")){
 					
@@ -289,13 +289,13 @@ public class Login extends HttpServlet {
 						}
 						
 									
-					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardFormazioneF3_new.jsp");
+					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardFormazioneF3.jsp");
 				} else {
 					
 					
 					
 					
-					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardSenzaGrafici_new.jsp");
+					dispatcher = getServletContext().getRequestDispatcher("/site/dashboardSenzaGrafici.jsp");
 				}
 				
 				
@@ -517,12 +517,12 @@ public class Login extends HttpServlet {
 				        request.getSession().setAttribute("id_Sede",utente.getIdSede());
 				       
 		
-						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardCliente_new.jsp");
+						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardCliente.jsp");
 						
 					}else if(utente.checkPermesso("GRAFICI_TREND")) {
  
 						caricaDashboard(request, utente, session);
-		        		dispatcher = getServletContext().getRequestDispatcher("/site/dashboardNew.jsp");
+		        		dispatcher = getServletContext().getRequestDispatcher("/site/dashboard.jsp");
 		        		
 			        		
 			        		
@@ -585,9 +585,9 @@ public class Login extends HttpServlet {
 							}
 							
 										
-						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardFormazioneF3_new.jsp");
+						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardFormazioneF3.jsp");
 					}else {
-						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardSenzaGrafici_new.jsp");
+						dispatcher = getServletContext().getRequestDispatcher("/site/dashboardSenzaGrafici.jsp");
 					}
 	        	}
 	        	dispatcher.forward(request,response);
